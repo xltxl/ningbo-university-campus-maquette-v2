@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>宁大校园 · 校园图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(16px,5vw,92px) 64px;background:#f4f4ec;color:#22382f;font:15px/1.7 system-ui,"Microsoft Yahei",sans-serif;max-width:1580px}
+header{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+h1,h2{font-family:STSong,"Songti SC",serif;margin:0;letter-spacing:.04em}h1{font-size:clamp(24px,3.1vw,42px)}
+small{letter-spacing:.14em;color:#557065}a{color:#185744;text-underline-offset:3px}
+.launch{display:inline-block;border-radius:30px;background:#214c40;color:white;padding:11px 22px;text-decoration:none}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;margin-bottom:24px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));gap:24px}
+figure{margin:0;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 1px 3px #192d230b}
+img{width:100%;display:block;aspect-ratio:1440/875;object-fit:cover}figcaption{padding:15px 20px 20px}
+figcaption b{font-size:18px;display:block;margin:0 0 4px}figcaption span,p{color:#516258}
+h2{font-size:25px;margin:36px 0 14px}details{margin:12px 0;border-top:1px solid #c6d0c2;padding:15px 5px}
+summary{cursor:pointer;font-weight:bold}li{padding:4px}#mobile img{aspect-ratio:auto;max-height:600px;object-fit:contain}#mobile{grid-template-columns:1fr 1fr}#mobile figure{background:none;box-shadow:none}
+footer{font-size:13px;margin-top:36px;border-top:1px solid #ccd2c8;padding-top:16px}
+</style>
+<header><div><small>NINGBO UNIVERSITY　 /　 第二版</small><h1>宁波大学 · 校园图鉴</h1></div>
+<a class="launch" href="./index.html">进入 3D 校园　↗</a></header>
+<nav><a href="#focus">建筑近景</a><a href="#layout">校园与街区</a><a href="#mobile">手机视角</a><a href="#issues">26 项改造记录</a><a href="./model.glb" download>下载 GLB</a></nav>
+<p>照片机位来自新版网页的实际渲染。点击图片查看原图。进入参观后，用传送点切换地点，按 V 切换人称，按 Esc 返回沙盘。</p>
+<h2>建筑近景</h2><section id="focus"></section>
+<h2>校园与街区</h2><section id="layout"></section>
+<h2>手机视角</h2><section id="mobile"></section>
+<h2 id="issues">26 项改造记录</h2>
+<p>浏览器验证覆盖指定路线与关键采样点。以下列出改造范围，也标出还需照片、测绘或真机验证的部分。</p>
+<div id="items"></div>
+<footer>参考资料含校园导览图、南天门实景与航拍、第一餐厅外景、建模参考图、<a href="https://news.cnnb.com.cn/system/2021/10/28/030300392.shtml">中国宁波网的伉俪楼群落成报道</a>、
+<a href="https://github.com/Kitty-315/ningbo-university-3d">Astra × NBU</a>、
+<a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>与 Overture Maps。
+地表与砖墙使用 <a href="https://polyhaven.com/">Poly Haven</a> 的 grass_ground、red_brick_03、asphalt_02、rectangular_paving，均为 CC0。楼高、室内分区、景观和入口细节含推定，供校园空间展示。</footer>
+<script>
+const groups={
+focus:[['南天门新貌','双玻璃山墙与门洞，台阶两侧带花池。'],['包氏楼门廊','暖砖、连续窗带、门牌和自行车。'],['潘天寿艺术楼','伉俪楼群的石材与深色玻璃窗带，悬挑洞口为近似建模。'],['第一餐厅西门','按外景制作白色框架与多个门厅，西侧位置按道路推定。'],['忻元甫运动空间','篮球、羽毛球与乒乓球设施可见，具体数量与室内位置为示意。'],['图书馆南侧','真诚图书馆的砖肋、光伏板、草坡与台阶。']],
+layout:[['校园总览','主校区、北校区与宿舍区，不含梅山校区。'],['中轴航拍','校园中轴与包氏教学楼。'],['北区宿舍','恢复宿舍路网，补充楼栋立面和植被。'],['宁大步行街','沿线开间和店招为示意。'],['云创入口','从东门方向看入口正面。'],['五洲路桥','桥面与沿线道路齐平。'],['体育教学区','平顶分区与运动场边的道路。'],['运动场馆','周亦卿综合体育馆与训练馆。'],['新南门','参照南门航拍分开布置两侧门卫室、绿带与广场。']],
+mobile:[['手机总览390','390 × 844 浏览器模拟'],['手机参观','第三人称与触控按钮']]};
+for(const [id,list] of Object.entries(groups))for(const [n,s] of list){
+document.getElementById(id).insertAdjacentHTML('beforeend','<figure><a href="./screenshots/'+n+'.jpg"><img src="./screenshots/'+n+'.jpg" alt="'+n+'"></a><figcaption><b>'+n+'</b><span>'+s+'</span></figcaption></figure>');
+}
+const topics=[
+['01–05　通行与尺度',['15 座桥逐座检查桥板、上方额外路面与穿行。','实走南天门上平台、穿过门洞并沿连廊返回。后侧坡道是为通行补建。','复测 390 × 844 与 430 × 932 竖屏，以及导览抽屉。','行走 1.82 米/秒，跑步 5.8 米/秒，碰撞高度 1.78 米。','压缩地面层差，为台阶和草坡补碰撞。一般地表仍使用统一基准面，局部高差需继续核对。']],
+['06–11　建筑几何',['通用窗带按楼层数映射，重点建筑独立建模。未逐栋复原全部立面。','第一餐厅西侧门位与外法线经过几何检查，现场门位仍待确认。','两座体育馆按原轮廓分区，保留凹口并移除圆顶。','抽检 5 栋楼的 6 个庭院开口，渲染层和碰撞层采用相同内环。','屋顶设备按完整底座筛选，73 个中心点通过支撑面检测。','排除一处重复楼体，保留原始数据供追溯。']],
+['12–15　地图与道路',['恢复北区原始宿舍道路，补足部分支路。','重划东门到沿河道路一侧的围栏，东侧公寓界线仍为近似。','道路按与楼体的交集截断，缺少实景的架空通道待查。','交叉口裁剪路沿石并衔接路面，仍可能有局部接缝。']],
+['16–19　校园环境',['步行街两端门架、铺装、玻璃店面和花箱已调整。31 间示意商铺不代表实际商户。','云创门牌朝向东门一侧，清除外飘装饰板。','地面和砖墙采用实拍材质，新增成片树冠和近景阴影。','总览重新取景，周边引入简化建筑轮廓，江岸和城市背景仍是示意。']],
+['20–23　角色与碰撞',['步行街左右转向复测，镜头遇墙缩短，支持切换第一人称。','甬江纳入水域碰撞，抽查河道中部。','校门与围墙共用开口，实走新南门方向。','重点台阶、门厅、场馆与部分设施有碰撞；大多数教学楼、图书馆和车站内部尚未开放。']],
+['24–26　人物、导览与性能',['换用带关节和步态的小人，保留轻量风格。','修正音乐学院、商学院与杨咏曼楼信息，限制标签避让距离。北区楼号按导览图推定。','按材质合批、视距切换细节和碰撞分区，拆出建筑、地理、材质、角色和渲染模块。总览约 463 次绘制，未测真机帧率。']]];
+let i=1;
+for(const [n,a] of topics){document.getElementById('items').insertAdjacentHTML('beforeend','<details open><summary>'+n+'</summary><ol start="'+i+'">'+a.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>');i+=a.length}
+</script></html>
